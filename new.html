@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Youtube clone</title>
+
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?
+family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&display=swap"
+ rel="stylesheet">
+
+     <style>
+.gridvid{
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    column-gap: 15px;
+    row-gap: 40px;
+}
+
+@media (max-width: 750px) {
+    .gridvid{
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media (max-width: 751px) and (min-width: 999px) {
+    .gridvid{
+        grid-template-columns: 1fr 1fr 1fr;
+    }
+}
+
+@media (min-width: 1000px) {
+    .gridvid{
+        grid-template-columns: 1fr 1fr 1fr 1fr;
+    }
+}
+
+.thumbnail {
+    width: 100%;
+    cursor: pointer;
+}
+.name {
+margin-top: 0; 
+font-size: 14px;   
+font-weight: 500;
+line-height: 20px;
+margin-bottom: 12px;
+}
+.creator,
+.stats {
+    color: rgb(96, 96, 96);
+    font-size: 12px;
+}
+.creator{
+    margin-bottom: 4px;
+    cursor: pointer;
+}
+.creator:hover{
+    font-weight: 600;
+}
+.video-info{
+    display:grid;
+    grid-template-columns: 50px 1fr;
+
+}
+.channel-pic {
+    vertical-align: top;
+
+}
+.pfp{
+    width : 36px;
+    border-radius: 50px;
+    cursor: pointer;
+}
+.tn-row{
+    margin-bottom: 8px;
+    position: relative;
+}
+.search{
+
+    flex: 1fr;
+    height: 34px;
+    padding-left: 10px;
+    font-size: 16px;
+    border-width: 1px;
+    border-style: solid;
+    border-color: rgb(192, 192, 192);
+    border-start-start-radius: 16px;
+    border-end-start-radius: 16px;
+    box-shadow: inset 1px 2px 3px rgba(0, 0, 0, 0.05)
+   
+}
+.search::placeholder{
+    font-size: 16px;
+}
+.hamburger-menu{
+    height: 24px;
+    margin-left: 24px;
+    margin-right: 20px;
+}
+.hamburger-menu:hover{
+    cursor: pointer;
+    background-color: rgb(215, 215, 215);
+    border-radius: 20px;
+    transition: background-color 0.5s;
+}
+
+.youtube-logo{
+    height: 20px;
+}
+.search-icon{
+    height: 25px;
+}
+
+.voice-search-icon{
+    height: 24px;
+}
+.upload-icon{
+    height: 24px;
+}
+.youtube-apps-icon{
+    height: 24px;
+}
+.notifications-icon{
+    height: 24px;
+}
+.notifdiv{
+    position: relative;
+    
+}
+.notif-count{
+    position: absolute;
+    top: -5px;
+    right: -5px;
+    background-color: rgb(202, 0, 0);
+    color: white;
+    font-size: 12px;
+    padding-left: 5px;
+    padding-right: 5px;
+    padding-top: 2px;
+    padding-bottom: 2px;
+    border-radius: 10px;
+
+    
+}
+.current-pfp{
+    height: 32px;
+    border-radius: 16px;
+}
+
+.search-button{
+    height: 38px;
+    width: 70px;
+    background-color: rgb(240, 240, 240);
+    border-width: 1px;
+    border-style: solid;
+    border-color: rgb(192, 192, 192);
+    margin-left: -1px;
+    margin-right: 10px;
+    border-top-right-radius: 16px;
+    border-bottom-right-radius: 16px;
+   
+}
+.search-button , .voice-search-button , .upload-container , .notifdiv , .apps-container , .current-pfp{
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+
+}
+.search-button .tooltip , .voice-search-button .tooltip , .upload-container .tooltip , .notifdiv .tooltip , .apps-container .tooltip{
+    position: absolute;
+    background-color: gray;
+    color: white;
+    padding-left: 8px;
+    padding-right: 8px;
+    padding-top: 4px;
+    padding-bottom: 4px;
+    border-radius: 2px;
+    font-size: 12px;
+    bottom: -30px;
+    opacity: 0;
+    transition: opacity 0.5s;
+    pointer-events: none;
+    white-space: nowrap;
+}
+.search-button:hover .tooltip , .voice-search-button:hover .tooltip , .upload-container:hover .tooltip , .notifdiv:hover .tooltip , .apps-container:hover .tooltip{
+    opacity: 1;
+    
+}
+.voice-search-button:active , .upload-container:active , .notifdiv:active , .apps-container:active {
+    background-color: rgb(215, 215, 215);
+    border-radius: 20px;
+}
+.search-button:active{
+    background-color: rgb(215, 215, 215);
+}
+.voice-search-button{
+    height: 40px;
+    width: 40px;
+    border-radius: 20px;
+    border: none;
+    background-color: rgb(246, 246, 246);
+}
+
+.leftsec{
+    display: flex;
+    align-items: center;
+}
+.rightsec{
+    width: 180px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-shrink: 0; 
+}
+.midsec{
+    margin-left: 50px;
+    margin-right: 35px;
+    max-width: 500px;
+    display: flex;
+    align-items: center;
+}
+.time{
+    background-color: black;
+    color: white;
+    position: absolute;
+    bottom: 8px;
+    right: 5px;
+    font-size: 12px;
+    font-weight: 500;
+    padding: 4px;
+    border-radius: 2px;
+
+}
+.header{
+    height: 55px;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right:0;
+    background-color: white;
+    border-bottom-width: 1px;
+    border-bottom-style: solid;
+    border-bottom-color: rgba(165, 165, 165, 0.659);
+    z-index: 1;
+}
+.sidebar{
+    position: fixed;
+    left: 0;
+    bottom: 0;
+    top: 55px;
+    width: 72px;
+    background-color: white;
+    z-index: 11;
+    padding-top: 5px;
+}
+.sidebar-link{
+    height: 74px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+}
+.sidebar-link:hover{
+    background-color: rgba(235, 235, 235, 0.329);
+    cursor: pointer;
+}
+.sidebar-link img{
+    height: 24px;
+    margin-bottom: 4px;
+}
+.sidebar div{
+    display: flex;
+    flex-direction: column;
+    font-size: 10px;
+}
+p {
+    margin-top: 0;
+    margin-bottom: 0;
+}
+body{
+    font-family: Roboto , Arial;
+    padding-top: 80px;
+    padding-left: 96px;
+    padding-right: 24px;
+    background-color: rgb(248, 248, 248);
+}
+     </style>
+    </head>
+    <body>
+        <div class="header">
+            <div class="leftsec"> 
+                <img class="hamburger-menu" src="hamburger-menu.svg">
+                <img class="youtube-logo" src="youtube-logo.svg">
+             </div>
+            <div class="midsec">
+                <input class="search" type="text" placeholder="Search">
+                <button class="search-button">
+                    <img class="search-icon" src="search.svg">
+                    <div class="tooltip">Search</div>
+                </button>
+                <button class="voice-search-button">
+                    <img class="voice-search-icon" src="voice-search-icon.svg">
+                    <div class="tooltip">Search with your voice</div>
+                </button>
+            </div>
+            <div class="rightsec"> 
+                <div class="upload-container">
+                    <img class="upload-icon" src="upload.svg">
+                    <div class="tooltip">Create</div>
+                </div>
+                <div class="apps-container">
+                    <img class="youtube-apps-icon" src="youtube-apps.svg">
+                    <div class="tooltip">Apps</div>
+                </div>
+                <div class="notifdiv">
+                    <img class="notifications-icon" src="notifications.svg">
+                    <div class="notif-count">3</div>
+                    <div class="tooltip">+3 new Notifications</div>
+                 </div>
+                <a href="https://www.youtube.com/channel/UCZgEwMIZ_zQidGhjwBO5acA"> <img class="current-pfp" src="channels4_profile.jpg"></a>
+            </div>
+           
+        </div>
+        <div class="sidebar">
+            <div class="sidebar-link">
+                <img class="" src="home.svg">
+                <div>Home</div>
+            </div>
+            <div class="sidebar-link">
+                <img class="" src="explore.svg">
+                <div>Explore</div>
+            </div>
+            <div class="sidebar-link">
+                <img class="" src="subscriptions.svg">
+                <div>Subscriptions</div>
+            </div>
+            <div class="sidebar-link">
+                <img class="" src="originals.svg">
+                <div>Originals</div>
+            </div>
+            <div class="sidebar-link">
+                <img class="" src="youtube-music.svg">
+                <div>YouTube Music</div>
+            </div>
+            <div class="sidebar-link">
+                <img class="" src="library.svg">
+                <div>Library</div>
+            </div>
+        </div>
+        
+        <div class="gridvid">
+            
+            <div class="preview">
+                <a href="https://www.youtube.com/watch?v=XqD0oCHLIF8">
+                <div class="tn-row">
+                    <img class="thumbnail" src="1764661.jpg">
+                    <div class="time">01:30</div></a>
+                </div>
+                <div class="video-info">
+    
+                    <div class="channel-pic">
+                        <img class="pfp" src="OIP (1).jpg">
+                    </div>
+                    <div class="info">
+                         <p class="name">Solo Leveling Anime op : LeVEl</p>
+                         <p class="creator">Crunchyroll</p>
+                         <p class="stats">1.5M views &#183; 3 months ago</p>
+                    </div>
+                    
+                   
+                </div>
+               
+            </div>
+    
+            <div class="preview">
+                
+                <div class="tn-row">
+                    <img class="thumbnail" src="image.png">
+                    <div class="time">01:30</div>
+                </div>
+                <div class="video-info">
+    
+                    <div class="channel-pic">
+                        <img class="pfp" src="OIP.jpg">
+                    </div>
+                    <div class="info">
+                         <p class="name">Valorant beginner gameplay full tutorial || New to Valorant?</p>
+                         <p class="creator">PEZ Gaming</p>
+                         <p class="stats">573k views &#183; 11 months ago</p>
+                    </div>
+                    
+                   </div>
+               
+            </div>
+
+            <div class="preview">
+
+                <div class="tn-row">
+                    <img class="thumbnail" src="1764661.jpg">
+                    <div class="time">01:30</div>
+                </div>
+                <div class="video-info">
+    
+                    <div class="channel-pic">
+                        <img class="pfp" src="OIP (1).jpg">
+                    </div>
+                    <div class="info">
+                         <p class="name">Solo Leveling Anime op : LeVEl</p>
+                         <p class="creator">Crunchyroll</p>
+                         <p class="stats">1.5M views &#183; 3 months ago</p>
+                    </div>
+                    
+                   
+                </div>
+               
+            </div>
+    
+            <div class="preview">
+                
+                <div class="tn-row">
+                    <img class="thumbnail" src="image.png">
+                    <div class="time">01:30</div>
+                </div>
+                <div class="video-info">
+    
+                    <div class="channel-pic">
+                        <img class="pfp" src="OIP.jpg">
+                    </div>
+                    <div class="info">
+                         <p class="name">Valorant beginner gameplay full tutorial || New to Valorant?</p>
+                         <p class="creator">PEZ Gaming</p>
+                         <p class="stats">573k views &#183; 11 months ago</p>
+                    </div>
+                    
+                   
+                </div>
+               
+            </div>
+
+            <div class="preview">
+
+                <div class="tn-row">
+                    <img class="thumbnail" src="1764661.jpg">
+                    <div class="time">01:30</div>
+                </div>
+                <div class="video-info">
+    
+                    <div class="channel-pic">
+                        <img class="pfp" src="OIP (1).jpg">
+                    </div>
+                    <div class="info">
+                         <p class="name">Solo Leveling Anime op : LeVEl</p>
+                         <p class="creator">Crunchyroll</p>
+                         <p class="stats">1.5M views &#183; 3 months ago</p>
+                    </div>
+                    
+                   
+                </div>
+               
+            </div>
+    
+            <div class="preview">
+                
+                <div class="tn-row">
+                    <img class="thumbnail" src="image.png">
+                    <div class="time">01:30</div>
+                </div>
+                <div class="video-info">
+    
+                    <div class="channel-pic">
+                        <img class="pfp" src="OIP.jpg">
+                    </div>
+                    <div class="info">
+                         <p class="name">Valorant beginner gameplay full tutorial || New to Valorant?</p>
+                         <p class="creator">PEZ Gaming</p>
+                         <p class="stats">573k views &#183; 11 months ago</p>
+                    </div>
+                    
+                   
+                </div>
+               
+            </div>
+
+            <div class="preview">
+
+                <div class="tn-row">
+                    <img class="thumbnail" src="1764661.jpg">
+                    <div class="time">01:30</div>
+                </div>
+                <div class="video-info">
+    
+                    <div class="channel-pic">
+                        <img class="pfp" src="OIP (1).jpg">
+                    </div>
+                    <div class="info">
+                         <p class="name">Solo Leveling Anime op : LeVEl</p>
+                         <p class="creator">Crunchyroll</p>
+                         <p class="stats">1.5M views &#183; 3 months ago</p>
+                    </div>
+                    
+                   
+                </div>
+               
+            </div>
+    
+            <div class="preview">
+                
+                <div class="tn-row">
+                    <img class="thumbnail" src="image.png">
+                    <div class="time">01:30</div>
+                </div>
+                <div class="video-info">
+    
+                    <div class="channel-pic">
+                        <img class="pfp" src="OIP.jpg">
+                    </div>
+                    <div class="info">
+                         <p class="name">Valorant beginner gameplay full tutorial || New to Valorant?</p>
+                         <p class="creator">PEZ Gaming</p>
+                         <p class="stats">573k views &#183; 11 months ago</p>
+                    </div>
+                    
+                   </div>
+               
+            </div>
+
+            <div class="preview">
+
+                <div class="tn-row">
+                    <img class="thumbnail" src="1764661.jpg">
+                    <div class="time">01:30</div>
+                </div>
+                <div class="video-info">
+    
+                    <div class="channel-pic">
+                        <img class="pfp" src="OIP (1).jpg">
+                    </div>
+                    <div class="info">
+                         <p class="name">Solo Leveling Anime op : LeVEl</p>
+                         <p class="creator">Crunchyroll</p>
+                         <p class="stats">1.5M views &#183; 3 months ago</p>
+                    </div>
+                    
+                   
+                </div>
+               
+            </div>
+    
+            <div class="preview">
+                
+                <div class="tn-row">
+                    <img class="thumbnail" src="image.png">
+                    <div class="time">01:30</div>
+                </div>
+                <div class="video-info">
+    
+                    <div class="channel-pic">
+                        <img class="pfp" src="OIP.jpg">
+                    </div>
+                    <div class="info">
+                         <p class="name">Valorant beginner gameplay full tutorial || New to Valorant?</p>
+                         <p class="creator">PEZ Gaming</p>
+                         <p class="stats">573k views &#183; 11 months ago</p>
+                    </div>
+                    
+                   </div>
+               
+            </div>
+
+            <div class="preview">
+
+                <div class="tn-row">
+                    <img class="thumbnail" src="1764661.jpg">
+                    <div class="time">01:30</div>
+                </div>
+                <div class="video-info">
+    
+                    <div class="channel-pic">
+                        <img class="pfp" src="OIP (1).jpg">
+                    </div>
+                    <div class="info">
+                         <p class="name">Solo Leveling Anime op : LeVEl</p>
+                         <p class="creator">Crunchyroll</p>
+                         <p class="stats">1.5M views &#183; 3 months ago</p>
+                    </div>
+                    
+                   
+                </div>
+               
+            </div>
+    
+            <div class="preview">
+                
+                <div class="tn-row">
+                    <img class="thumbnail" src="image.png">
+                    <div class="time">01:30</div>
+                </div>
+                <div class="video-info">
+    
+                    <div class="channel-pic">
+                        <img class="pfp" src="OIP.jpg">
+                    </div>
+                    <div class="info">
+                         <p class="name">Valorant beginner gameplay full tutorial || New to Valorant?</p>
+                         <p class="creator">PEZ Gaming</p>
+                         <p class="stats">573k views &#183; 11 months ago</p>
+                    </div>
+                    
+                   </div>
+               
+            </div>
+        </div>
+    </body>
+</html>
